@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 桃園跨年晚會｜楊梅機車出發專屬攻略 (含P0/P3/P5導航排序)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-gold: #fbbf24;
+    --accent-pink: #f472b6;
+    --accent-cyan: #38bdf8;
+    --accent-green: #34d399;
+    --accent-red: #fb7185;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px 16px 48px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #0f172a 100%);
+    border: 1px solid #4c1d95;
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+  .subtitle {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .summary-item {
+    background: rgba(15, 23, 42, 0.6);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .summary-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .summary-val {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin: 18px 0 10px;
+  }
+  .route-box {
+    background: #0f172a;
+    border-left: 4px solid var(--accent-cyan);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .route-step {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+  .route-desc {
+    color: var(--text-sub);
+    font-size: 0.92rem;
+  }
+  .parking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .parking-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .parking-card.top-pick {
+    border-color: var(--accent-green);
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0%, #0f172a 100%);
+  }
+  .parking-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .rank-badge {
+    display: inline-block;
+    background: var(--accent-green);
+    color: #064e3b;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+  .rank-badge.secondary {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  .parking-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.02rem;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-cyan);
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: opacity 0.2s;
+  }
+  .nav-btn:hover {
+    opacity: 0.9;
+  }
+  .nav-target {
+    font-size: 0.88rem;
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .parking-desc {
+    font-size: 0.89rem;
+    color: var(--text-sub);
+  }
+  .alert-box {
+    background: rgba(251, 113, 133, 0.1);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .alert-title {
+    color: var(--accent-red);
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+  ul.clean-list {
+    list-style: none;
+  }
+  ul.clean-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    color: var(--text-sub);
+    font-size: 0.93rem;
+  }
+  ul.clean-list li::before {
+    content: "•";
+    color: var(--accent-cyan);
+    font-weight: bold;
+    position: absolute;
+    left: 2px;
+  }
+  ul.alert-list li::before {
+    color: var(--accent-red);
+  }
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #334155;
+    margin-left: 6px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .tl-item:last-child {
+    margin-bottom: 0;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    border: 2px solid var(--card);
+  }
+  .tl-time {
+    font-weight: 800;
+    color: var(--accent-green);
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+  .tl-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .tl-detail {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+  }
+  table.lineup {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  table.lineup th, table.lineup td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+  }
+  table.lineup th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  tr.highlight-arrival {
+    background: rgba(52, 211, 153, 0.12);
+  }
+  tr.highlight-countdown {
+    background: rgba(251, 191, 36, 0.15);
+  }
+  .time-col {
+    font-weight: 700;
+    color: var(--accent-cyan);
+    width: 85px;
+    white-space: nowrap;
+  }
+  .tag-arrive {
+    display: inline-block;
+    background: var(--accent-green);
+    color: #064e3b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-firework {
+    display: inline-block;
+    background: var(--accent-gold);
+    color: #451a03;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .artist-name {
+    font-weight: 700;
+    color: #fff;
+  }
+  .artist-note {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .check-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+  }
+  .check-card strong {
+    color: #fff;
+    display: block;
+    margin-bottom: 3px;
+  }
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 28px;
+  }
+  @media print {
+    body {
+      background: #fff;
+      color: #000;
+      padding: 0;
+    }
+    header, section {
+      background: #fff !important;
+      color: #000 !important;
+      border: 1px solid #ccc !important;
+      box-shadow: none !important;
+    }
+    h1, h2, h3, .route-step, .tl-title, .artist-name, .check-card strong, .parking-title {
+      color: #000 !important;
+    }
+    .subtitle, .route-desc, .tl-detail, ul.clean-list li, .check-card, .parking-desc {
+      color: #333 !important;
+    }
+    .summary-item, .route-box, .check-card, .parking-card {
+      background: #f8fafc !important;
+      border: 1px solid #ddd !important;
+    }
+    .nav-btn {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="badge">2026.12.31 (四) 跨年夜專屬行程</span>
+    <h1>2027 桃園跨年晚會｜機車出發全攻略</h1>
+    <p class="subtitle">出發地：桃園市楊梅區文化街 568 巷 ➔ 目的地：機捷 A16 橫山站旁廣場</p>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span class="summary-label">建議出發時間</span>
+        <span class="summary-val">19:00 準時出發</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">預估單程車程</span>
+        <span class="summary-val">約 35～40 分鐘</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">首選導航停車區</span>
+        <span class="summary-val">P5 航青路二段南側</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">晚會活動時間</span>
+        <span class="summary-val">19:00 ～ 00:30</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>🛵 1. 機車騎乘路線與 P5／P3／P0 導航排序</h2>
+    <div class="route-box">
+      <div class="route-step">去程推薦路線（楊梅出發最順動線）</div>
+      <div class="route-desc">
+        楊梅區文化街 568 巷 ➔ 接<strong>瑞溪路 / 金龍路</strong>往北切出埔心市區 ➔ 銜接<strong>台 31 線（高鐵南路）</strong>一路向北直行 ➔ 經過青埔高鐵特區（A19、A18 外圍） ➔ 順接<strong>領航北路</strong>轉<strong>航青路</strong>進入停車區。
+      </div>
+    </div>
+
+    <h3>📍 免費機車停車區導航點（依楊梅往返方便性排序）</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">開放時間：12/31 08:00 至 1/1 02:00（點擊右側按鈕可直接開啟 Google Maps 導航）</p>
+
+    <div class="parking-list">
+      <!-- 第1順位：P5 -->
+      <div class="parking-card top-pick">
+        <div class="parking-header">
+          <div>
+            <span class="rank-badge">第 1 順位・最推薦</span>
+            <span class="parking-title">P5 停車區（航青路人行道南段）</span>
+          </div>
+          <a class="nav-btn" href="https://www.google.com/maps/search/?api=1&query=桃園市大園區航青路二段與領航北路四段路口" target="_blank" rel="noopener">🧭 Google 導航</a>
+        </div>
+        <div class="nav-target">導航輸入：「桃園市大園區航青路二段與領航北路四段路口」</div>
+        <div class="parking-desc">
+          <strong>推薦原因：</strong>位於航青路最靠近青埔（南側）的人行道區段。從楊梅走台 31 線接領航北路過來第一個就到，完全不用深入會場塞車區；<strong>散場時直接往南接回台 31 線回楊梅</strong>，離場速度最快、車位也相對好找。
+        </div>
+      </div>
+
+      <!-- 第2順位：P3 -->
+      <div class="parking-card">
+        <div class="parking-header">
+          <div>
+            <span class="rank-badge secondary">第 2 順位・離會場最近</span>
+            <span class="parking-title">P3 停車區（航青路人行道中段 / 近機捷A16）</span>
+          </div>
+          <a class="nav-btn" href="https://www.google.com/maps/search/?api=1&query=桃園市大園區航青路二段316號" target="_blank" rel="noopener">🧭 Google 導航</a>
+        </div>
+        <div class="nav-target">導航輸入：「桃園市大園區航青路二段 316 號」或「機捷 A16 橫山站」</div>
+        <div class="parking-desc">
+          <strong>推薦原因：</strong>緊鄰機捷 A16 橫山站與會場入口，停好車步行 2～3 分鐘即達主舞台與市集。但因 19:45 抵達時已接近尖峰，若 P3 停滿可依現場交管人員引導往南退回 P5 停放。
+        </div>
+      </div>
+
+      <!-- 第3順位：P0 -->
+      <div class="parking-card">
+        <div class="parking-header">
+          <div>
+            <span class="rank-badge secondary">第 3 順位・北側備用區</span>
+            <span class="parking-title">P0 停車區（航青路人行道北段 / 近五結路口）</span>
+          </div>
+          <a class="nav-btn" href="https://www.google.com/maps/search/?api=1&query=桃園市大園區航青路一段與五結路口" target="_blank" rel="noopener">🧭 Google 導航</a>
+        </div>
+        <div class="nav-target">導航輸入：「桃園市大園區航青路一段與五結路口」</div>
+        <div class="parking-desc">
+          <strong>推薦原因：</strong>位於會場北側（靠近大園市區方向），若 P5、P3 皆滿位再沿航青路往北至此停放。需注意五結路 15:00 起已封閉，抵達路口時請依交管指示靠航青路側停放，散場往南回楊梅需多等 1～2 個紅綠燈。
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-title">⚠️ 交通管制與禁停提醒</div>
+      <ul class="clean-list alert-list">
+        <li><strong>全面封閉路段：</strong>15:00 起<strong>五結路</strong>（群英大道一段至航福五路二段）全面封路，<strong>航福路</strong>管制為接駁車專用道，切勿誤闖；非開放區域嚴格拖吊。</li>
+        <li><strong>煙火落焰淨空：</strong>23:50～00:15 為煙火施放淨空時段（主要影響北側與副廣場周邊），停車時請留意現場標示，避免停在落焰管制範圍內。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>🍜 2. 跨年夜時間軸與飲食規劃</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">18:15｜埔心先吃晚餐墊胃（強烈建議）</div>
+        <div class="tl-title">避開會場 60 攤市集尖峰排隊人潮</div>
+        <div class="tl-detail">晚會 19:00 開場時會場攤位正值排隊巔峰，建議出發前先在埔心<strong>文化街、四維商圈或中興路</strong>快速吃飽（如熱湯麵、滷味、便當），身體暖和再騎車較不冷。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">19:00｜楊梅文化街 568 巷出發</div>
+        <div class="tl-title">沿台 31 線北上前往大園青埔 P5 停車區</div>
+        <div class="tl-detail">路程約 35～40 分鐘，出發時可先用耳機或手機聽線上直播暖身。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">19:45｜停妥機車、逛市集買熱飲</div>
+        <div class="tl-title">領取免費發光小物＋補給輕食</div>
+        <div class="tl-detail">步行進場後可先領取限量跨年發光小物，順路在<strong>會場美食市集</strong>（集結傳統小吃、炸物、異國美食與手搖飲）買杯熱飲或小吃帶進觀眾區。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">20:00 ～ 00:00｜黃金卡司連發嗨唱</div>
+        <div class="tl-title">找好視野開闊位置一路看到倒數</div>
+        <div class="tl-detail">從玖壹壹、蕭煌奇、楊乃文、蘇慧倫到八三夭，全程無冷場。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">00:00 ～ 00:05｜跨年倒數＋三大篇章煙火秀</div>
+        <div class="tl-title">欣賞「桃映新城、光鏈未來、璀璨迎新」主題煙火</div>
+        <div class="tl-detail">於副廣場施放，倒數結束後可順便在市集買份炸物或熱食當宵夜。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">00:10｜避開散場車陣提早返程</div>
+        <div class="tl-title">P5 航青路南段取車 ➔ 台 31 線南下回楊梅</div>
+        <div class="tl-detail">若不留到 00:30 壓軸完全結束，煙火一放完即刻取車，約 <strong>00:50</strong> 就能輕鬆回到楊梅。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎤 3. 2027 桃園跨年節目表（12/31）</h2>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">※ 實際演出順序與時間以現場公告為準</p>
+    <table class="lineup">
+      <thead>
+        <tr>
+          <th>時間</th>
+          <th>演出卡司 / 節目內容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time-col">19:00</td>
+          <td><span class="artist-name">高爾宣 OSN</span><span class="artist-note">晚會開場（出發路上可聽線上直播）</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">19:20</td>
+          <td><span class="artist-name">蕭景鴻（阿弟）</span></td>
+        </tr>
+        <tr class="highlight-arrival">
+          <td class="time-col">19:40</td>
+          <td><span class="artist-name">玖壹壹</span><span class="tag-arrive">抵達進場剛好趕上</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">20:10</td>
+          <td><span class="artist-name">蕭煌奇</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">20:40</td>
+          <td><span class="artist-name">U:NUS</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">21:10</td>
+          <td><span class="artist-name">鳳小岳＆壓克力柿子</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">21:40</td>
+          <td><span class="artist-name">楊乃文</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">22:10</td>
+          <td><span class="artist-name">蘇慧倫</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">22:40</td>
+          <td><span class="artist-name">安心亞</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">23:00</td>
+          <td><span class="artist-name">八三夭</span><span class="artist-note">倒數前熱血壓軸</span></td>
+        </tr>
+        <tr class="highlight-countdown">
+          <td class="time-col">00:00</td>
+          <td><span class="artist-name">跨年倒數＋三大篇章主題煙火秀</span><span class="tag-firework">最高潮</span></td>
+        </tr>
+        <tr>
+          <td class="time-col">00:05</td>
+          <td><span class="artist-name">GX 鼓鼓呂思緯＆蕭秉治</span><span class="artist-note">2027 新年首唱壓軸</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🎒 4. 騎車隨身必備清單</h2>
+    <div class="checklist">
+      <div class="check-card">
+        <strong>🧥 防風保暖衣物</strong>
+        大園青埔周邊空曠風大，凌晨回程氣溫約 16～19°C，務必穿防風外套與手套。
+      </div>
+      <div class="check-card">
+        <strong>☔ 輕便雨衣</strong>
+        跨年夜有短暫雨機率，車廂放件輕便雨衣備用最安心。
+      </div>
+      <div class="check-card">
+        <strong>🔋 行動電源與現金</strong>
+        拍照錄影耗電快；市集攤位多數收現金，建議備妥百元鈔與零錢。
+      </div>
+      <div class="check-card">
+        <strong>📍 記下停車位置</strong>
+        停好車後拍下路燈編號或門牌（航青路一/二段），散場找車不迷路。
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    祝 2027 跨年夜行車平安、玩得盡興！
+  </footer>
+
+</div>
+</body>
+</html>
